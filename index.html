@@ -14,6 +14,7 @@
 /* ============ TOKENS ============ */
 :root{
   --bg:#FAF8F5; --card:#FFFFFF; --line:#EAE5DC; --ink:#18181B; --muted:#5d5a55;
+  --old-price:#8c8881;
   --gold:#A67C37; --gold-ink:#86621F; --champagne:#E9D5A6;
   --wa:#1B7F4B; --wa-dark:#14663b;
   --serif:'Cormorant Garamond','Cormorant',Georgia,'Times New Roman',serif;
@@ -80,6 +81,9 @@ button,a{font:inherit;color:inherit}
 .badge{position:absolute;top:14px;left:14px;padding:4px 12px;border:1px solid var(--gold);border-radius:999px;background:rgba(255,255,255,.92);color:var(--gold-ink);font-size:.78rem;font-weight:500;letter-spacing:.1em}
 .card__body{display:flex;flex-direction:column;flex:1;padding:22px 22px 24px;border-top:1px solid var(--line)}
 .card__title{font-family:var(--serif);font-weight:600;font-size:1.65rem;line-height:1.15}
+.card__price{display:flex;align-items:baseline;gap:8px;margin-top:.55rem;line-height:1.2}
+.card__price-old{font-size:.86rem;color:var(--old-price);text-decoration:line-through;font-weight:400}
+.card__price-now{font-size:1.12rem;color:#000000;font-weight:500}
 .card__desc{margin:.7rem 0 1.4rem;color:var(--muted);font-size:.97rem;line-height:1.65;flex:1}
 
 /* ============ BOTÃO WHATSAPP ============ */
@@ -168,20 +172,72 @@ const WHATSAPP_NUMBER = "5516997056446";
 
 // >>> PERFUMES. Para trocar uma foto, substitua o arquivo em assets/ (ou altere o caminho em "img") <<<
 const PRODUCTS = [
-  { name:"Lattafa Asad", vol:"100 ml", img:"assets/asad.jpg",
-    desc:"Uma fragrância imponente e marcante, com notas orientais especiadas, nuances quentes de baunilha e âmbar. Para homens de presença forte e elegância atemporal." },
-  { name:"Lattafa Asad Bourbon", vol:"100 ml", img:"assets/asad-bourbon.jpg",
-    desc:"Versão calorosa e intensa com toques amadeirados ricos, notas de especiarias finas e fundo suavemente adocicado. Ideal para ocasiões especiais e noites marcantes." },
-  { name:"Calvin Klein CK Be", vol:"100 ml", img:"assets/ck-be.jpg",
-    desc:"Clássico moderno, unissex, fresco e intimista. Notas de lavanda, menta e almíscar que transmitem pureza, leveza e versatilidade para o dia a dia." },
-  { name:"Club de Nuit Intense Man", vol:"105 ml", img:"assets/club-de-nuit.jpg", full:"Armaf Club de Nuit Intense Man",
-    desc:"Perfume marcante de alta fixação e projeção. Notas cítricas vibrantes de limão e abacaxi, evoluindo para um fundo amadeirado defumado inesquecível." },
-  { name:"Lattafa Yara", vol:"100 ml", img:"assets/yara.jpg",
-    desc:"Fragrância feminina romântica e cremosa. Notas florais, frutas tropicais e baunilha suave que deixam um rastro envolvente, delicado e sofisticado." },
-  { name:"Lattafa Yara Candy", vol:"100 ml", img:"assets/yara-candy.jpg",
-    desc:"Feminino radiante e alegre. Notas doces frutadas equilibradas por um fundo suave e sofisticado, perfeito para quem busca doçura com elegância." },
-  { name:"Britney Spears Fantasy", vol:"100 ml", img:"assets/fantasy.jpg",
-    desc:"Clássico cativante da perfumaria feminina. Uma poção mágica de notas doces, lichia vermelha, chocolate branco e almíscar, de fixação icônica." }
+  {
+    name:"Lattafa Asad",
+    vol:"100 ml",
+    img:"assets/asad.jpg",
+    oldPrice:"R$ 279,90",
+    price:"R$ 249,90",
+    desc:"Uma fragrância imponente e marcante, com notas orientais especiadas, nuances quentes de baunilha e âmbar. Para homens de presença forte e elegância atemporal."
+  },
+  {
+    name:"Lattafa Asad Bourbon",
+    vol:"100 ml",
+    img:"assets/asad-bourbon.jpg",
+    desc:"Versão calorosa e intensa com toques amadeirados ricos, notas de especiarias finas e fundo suavemente adocicado. Ideal para ocasiões especiais e noites marcantes."
+  },
+  {
+    name:"Calvin Klein CK Be",
+    vol:"100 ml",
+    img:"assets/ck-be.jpg",
+    desc:"Clássico moderno, unissex, fresco e intimista. Notas de lavanda, menta e almíscar que transmitem pureza, leveza e versatilidade para o dia a dia."
+  },
+  {
+    name:"Club de Nuit Intense Man",
+    vol:"105 ml",
+    img:"assets/club-de-nuit.jpg",
+    full:"Armaf Club de Nuit Intense Man",
+    desc:"Perfume marcante de alta fixação e projeção. Notas cítricas vibrantes de limão e abacaxi, evoluindo para um fundo amadeirado defumado inesquecível."
+  },
+  {
+    name:"Lattafa Yara",
+    vol:"100 ml",
+    img:"assets/yara.jpg",
+    desc:"Fragrância feminina romântica e cremosa. Notas florais, frutas tropicais e baunilha suave que deixam um rastro envolvente, delicado e sofisticado."
+  },
+  {
+    name:"Lattafa Yara Candy",
+    vol:"100 ml",
+    img:"assets/yara-candy.jpg",
+    desc:"Feminino radiante e alegre. Notas doces frutadas equilibradas por um fundo suave e sofisticado, perfeito para quem busca doçura com elegância."
+  },
+  {
+    name:"Britney Spears Fantasy",
+    vol:"100 ml",
+    img:"assets/fantasy.jpg",
+    desc:"Clássico cativante da perfumaria feminina. Uma poção mágica de notas doces, lichia vermelha, chocolate branco e almíscar, de fixação icônica."
+  },
+  {
+    name:"Club de Nuit Iconic",
+    vol:"100 ml",
+    img:"assets/club-de-nuit-iconic.jpeg",
+    full:"Armaf Club de Nuit Iconic",
+    desc:"Fragrância aromática amadeirada com frescor cítrico e especiado logo na saída, evoluindo para um fundo elegante e versátil que acompanha bem diferentes momentos."
+  },
+  {
+    name:"Liquid Brun",
+    vol:"100 ml",
+    img:"assets/liquid-brun.jpeg",
+    full:"French Avenue Liquid Brun",
+    desc:"Perfume envolvente e sofisticado, com nuances quentes, especiadas e abaunilhadas sobre base amadeirada, entregando presença marcante e refinada."
+  },
+  {
+    name:"Rouge Royal",
+    vol:"100 ml",
+    img:"assets/rougue-royal.jpeg",
+    full:"Princesse Marina de Bourbon Rouge Royal",
+    desc:"Fragrância feminina frutada e envolvente, com toque vibrante de frutas vermelhas e fundo macio e elegante, ideal para quem gosta de um rastro marcante."
+  }
 ];
 
 /* =====================================================================
@@ -193,7 +249,12 @@ const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14
 
 // Mensagem personalizada para cada perfume
 const waLink = p => `https://wa.me/${WHATSAPP_NUMBER}?text=` +
-  encodeURIComponent(`Olá, Jonas! Vi o catálogo da Maison Jonas e gostaria de informações sobre o ${p.full || p.name} (${p.vol}).`);
+  encodeURIComponent(`Olá, Jonas! Vi o catálogo da Maison Jonas e gostaria de informações sobre o ${p.full || p.name} (${p.vol})${p.price ? ` (${p.price})` : ''}.`);
+
+const renderPrice = p => {
+  if (!p.price && !p.oldPrice) return '';
+  return `<div class="card__price" aria-label="Preço">${p.oldPrice ? `<span class="card__price-old">${p.oldPrice}</span>` : ''}${p.price ? `<span class="card__price-now">${p.price}</span>` : ''}</div>`;
+};
 
 // Monta os cards
 const grid = $('#grid');
@@ -205,6 +266,7 @@ grid.innerHTML = PRODUCTS.map((p,i) => `
     </div>
     <div class="card__body">
       <h3 class="card__title">${p.name}</h3>
+      ${renderPrice(p)}
       <p class="card__desc">${p.desc}</p>
       <a class="wa" href="${waLink(p)}" target="_blank" rel="noopener" aria-label="Consultar ${p.name} no WhatsApp">${WA_ICON}<span>Consultar no WhatsApp</span></a>
     </div>
