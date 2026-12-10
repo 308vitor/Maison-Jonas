@@ -83,7 +83,7 @@ button,a{font:inherit;color:inherit}
 .catalog__head p{margin:.8rem auto 0;max-width:34ch;color:var(--muted)}
 .rule{display:block;width:56px;height:1px;margin:1.4rem auto 0;background:var(--gold)}
 
-/* Aviso de parcelamento e desconto no início do catálogo (fora do header) */
+/* Aviso de parcelamento e desconto no início do catálogo (fora do header, à esquerda no desktop) */
 .payment-notice{
   text-align:center;
   color:var(--gold-ink);
@@ -96,12 +96,13 @@ button,a{font:inherit;color:inherit}
   background:rgba(166,124,55,.08);
   border:1px solid rgba(166,124,55,.28);
   border-radius:12px;
+  transition:border-color .4s var(--ease),background .4s var(--ease);
 }
 @media(min-width:720px){
   .payment-notice{
-    text-align:right;
+    text-align:left;
     font-size:1.02rem;
-    padding:8px 14px;
+    padding:8px 16px;
   }
 }
 
@@ -126,7 +127,11 @@ button,a{font:inherit;color:inherit}
   top:14px;
   left:14px;
   z-index:2;
-  padding:5px 13px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
+  padding:6px 13px;
   border:1px solid rgba(216,174,94,.72);
   border-radius:999px;
   background:linear-gradient(145deg,rgba(233,213,166,.68),rgba(166,124,55,.34));
@@ -137,7 +142,7 @@ button,a{font:inherit;color:inherit}
   font-size:.78rem;
   font-weight:600;
   letter-spacing:.1em;
-  transition:transform .35s var(--spring),box-shadow .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease),background .45s var(--ease);
 }
 .card:hover .badge,.card.in-focus .badge{
   transform:translateY(-1px) scale(1.03);
@@ -155,15 +160,15 @@ button,a{font:inherit;color:inherit}
   z-index:2;
   display:inline-grid;
   grid-template-columns:repeat(2,minmax(64px,auto));
-  align-items:center;
+  align-items:stretch;
   padding:3px;
   border-radius:14px;
   border:1px solid rgba(166,124,55,.42);
-  background:rgba(250,248,245,.72);
+  background:rgba(250,248,245,.74);
   backdrop-filter:blur(12px) saturate(130%);
   -webkit-backdrop-filter:blur(12px) saturate(130%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 6px 18px -6px rgba(24,24,27,.22);
-  transition:transform .35s var(--spring),box-shadow .35s var(--ease),border-color .35s var(--ease);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease);
 }
 .vol-switch:hover{
   transform:translateY(-1px);
@@ -177,19 +182,26 @@ button,a{font:inherit;color:inherit}
   bottom:3px;
   width:calc(50% - 3px);
   border-radius:11px;
-  background:linear-gradient(145deg,rgba(243,221,168,.84),rgba(196,148,58,.56));
-  border:1px solid rgba(255,244,212,.85);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 4px 12px -3px rgba(134,98,31,.48);
+  background:linear-gradient(145deg,rgba(243,221,168,.86),rgba(196,148,58,.58));
+  border:1px solid rgba(255,244,212,.88);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.92),0 4px 12px -3px rgba(134,98,31,.48);
   transform:translateX(calc(var(--idx) * 100%));
-  transition:transform .46s var(--spring),background .35s var(--ease),box-shadow .35s var(--ease);
+  transition:transform .58s var(--ease),background .45s var(--ease),box-shadow .45s var(--ease);
   pointer-events:none;
+}
+.vol-switch.is-sliding .vol-switch__thumb{
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.95),0 6px 16px -2px rgba(166,124,55,.62);
 }
 .vol-switch__btn{
   position:relative;
   z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
   border:0;
   background:transparent;
-  padding:5px 10px;
+  padding:7px 10px;
   border-radius:10px;
   font-size:.76rem;
   font-weight:600;
@@ -197,26 +209,26 @@ button,a{font:inherit;color:inherit}
   color:var(--muted);
   cursor:pointer;
   white-space:nowrap;
-  transition:color .28s var(--ease),transform .25s var(--spring);
+  transition:color .38s var(--ease),transform .38s var(--ease);
 }
 .vol-switch__btn:hover{
   color:var(--gold-ink);
 }
 .vol-switch__btn:active{
-  transform:scale(.93);
+  transform:scale(.95);
 }
 .vol-switch__btn[aria-pressed="true"]{
   color:#4A3206;
-  text-shadow:0 1px 0 rgba(255,255,255,.55);
+  text-shadow:0 1px 0 rgba(255,255,255,.6);
 }
 
 .card__body{display:flex;flex-direction:column;flex:1;padding:22px 22px 24px;border-top:1px solid var(--line)}
-.card__title{font-family:var(--serif);font-weight:600;font-size:1.65rem;line-height:1.15}
-.card__price{display:flex;align-items:baseline;gap:8px;margin-top:.55rem;line-height:1.2;transition:opacity .25s var(--ease)}
+.card__title{font-family:var(--serif);font-weight:600;font-size:1.65rem;line-height:1.15;transition:opacity .42s var(--ease),transform .42s var(--ease)}
+.card__price{display:flex;align-items:baseline;gap:8px;margin-top:.55rem;line-height:1.2;transition:opacity .42s var(--ease),transform .42s var(--ease)}
 .card__price-old{font-size:.86rem;color:var(--old-price);text-decoration:line-through;font-weight:400}
 .card__price-now{font-size:1.12rem;color:#000000;font-weight:500}
-.card__desc{margin:.7rem 0 1.4rem;color:var(--muted);font-size:.97rem;line-height:1.65;flex:1;transition:opacity .25s var(--ease)}
-.is-swapping{opacity:.35}
+.card__desc{margin:.7rem 0 1.4rem;color:var(--muted);font-size:.97rem;line-height:1.65;flex:1;transition:opacity .42s var(--ease),transform .42s var(--ease)}
+.is-swapping{opacity:0;transform:translateY(5px)}
 
 /* ============ BOTÃO WHATSAPP ============ */
 .wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:0 20px;border:0;border-radius:14px;background:var(--wa);color:#fff;font-weight:500;font-size:1rem;letter-spacing:.02em;text-decoration:none;cursor:pointer;
@@ -331,12 +343,14 @@ const PRODUCTS = [
     variants:[
       {
         vol:"100 ml",
+        title:"Calvin Klein CK Be",
         oldPrice:"R$ 259,90",
         price:"R$ 239,90",
         desc:"Clássico moderno, unissex, fresco e intimista. Notas de lavanda, menta e almíscar que transmitem pureza, leveza e versatilidade para o dia a dia."
       },
       {
         vol:"200 ml",
+        title:"Calvin Klein CK Be • 200 ml",
         price:"R$ 319,90",
         desc:"Versão de 200 ml do clássico unissex fresco e intimista. Notas de lavanda, menta e almíscar com mais rendimento para o uso diário."
       }
@@ -453,7 +467,7 @@ grid.innerHTML = PRODUCTS.map((p,i) => {
       <img src="${p.img}" alt="${p.full || p.name} ${initial.vol}" width="900" height="900" loading="${i<2?'eager':'lazy'}" decoding="async">
     </div>
     <div class="card__body">
-      <h3 class="card__title">${p.name}</h3>
+      <h3 class="card__title">${initial.title || p.name}</h3>
       <div class="card__price" aria-label="Preço">${renderPrice(initial)}</div>
       <p class="card__desc">${initial.desc}</p>
       <a class="wa" href="${waLink(p, initial)}" target="_blank" rel="noopener" aria-label="Consultar ${p.name} no WhatsApp">${WA_ICON}<span>Consultar no WhatsApp</span></a>
@@ -461,7 +475,7 @@ grid.innerHTML = PRODUCTS.map((p,i) => {
   </article>`;
 }).join('');
 
-// Alternância 100ml / 200ml com bolha deslizante em vidro dourado opaco
+// Alternância 100ml / 200ml com bolha deslizante em vidro dourado opaco e cross-fade suave
 grid.addEventListener('click', e => {
   const btn = e.target.closest('.vol-switch__btn');
   if (!btn) return;
@@ -474,18 +488,23 @@ grid.addEventListener('click', e => {
 
   const chosen = product.variants[vIdx];
   sw.style.setProperty('--idx', String(vIdx));
+  sw.classList.add('is-sliding');
   sw.querySelectorAll('.vol-switch__btn').forEach((b, idx) =>
     b.setAttribute('aria-pressed', String(idx === vIdx)));
 
+  const titleEl = $('.card__title', card);
   const priceEl = $('.card__price', card);
   const descEl = $('.card__desc', card);
   const waEl = $('.wa', card);
   const imgEl = $('.card__media img', card);
 
-  if (priceEl) priceEl.classList.add('is-swapping');
-  if (descEl) descEl.classList.add('is-swapping');
+  [titleEl, priceEl, descEl].forEach(el => el && el.classList.add('is-swapping'));
 
   setTimeout(() => {
+    if (titleEl) {
+      titleEl.textContent = chosen.title || product.name;
+      titleEl.classList.remove('is-swapping');
+    }
     if (priceEl) {
       priceEl.innerHTML = renderPrice(chosen);
       priceEl.classList.remove('is-swapping');
@@ -500,7 +519,9 @@ grid.addEventListener('click', e => {
     if (imgEl) {
       imgEl.alt = `${product.full || product.name} ${chosen.vol}`;
     }
-  }, reduce ? 0 : 120);
+  }, reduce ? 0 : 180);
+
+  setTimeout(() => sw.classList.remove('is-sliding'), reduce ? 0 : 580);
 });
 
 $('#fab').href = `https://wa.me/${WHATSAPP_NUMBER}?text=` + encodeURIComponent('Olá, Jonas! Vi o catálogo da Maison Jonas e gostaria de mais informações.');
