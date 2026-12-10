@@ -8,7 +8,6 @@
 <meta name="theme-color" content="#18181B">
 
 <!-- >>> COMPARTILHAMENTO (Open Graph / WhatsApp / Redes Sociais) <<< -->
-<!-- Salve a imagem da logo em assets/logo-share.png (ou ajuste o caminho/nome abaixo) -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Maison Jonas">
@@ -23,10 +22,10 @@
 <meta name="twitter:description" content="Catálogo de perfumes importados originais da Maison Jonas. Consulte disponibilidade direto pelo WhatsApp.">
 <meta name="twitter:image" content="https://maisonjonas.vercel.app/assets/logo-share.jpeg">
 
-<link rel="icon" type="image/png" href="assets/logo-share.jpeg">
+<link rel="icon" type="image/jpeg" href="assets/logo-share.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 /* ============ TOKENS ============ */
@@ -78,10 +77,33 @@ button,a{font:inherit;color:inherit}
 
 /* ============ CATÁLOGO ============ */
 .catalog{max-width:1180px;margin:0 auto;padding:72px 18px 40px}
-.catalog__head{text-align:center;margin-bottom:44px}
+.catalog__head{text-align:center;margin-bottom:28px}
 .catalog__head h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,8vw,3rem);line-height:1.1}
 .catalog__head p{margin:.8rem auto 0;max-width:34ch;color:var(--muted)}
 .rule{display:block;width:56px;height:1px;margin:1.4rem auto 0;background:var(--gold)}
+
+/* Aviso de parcelamento e desconto no início do catálogo (fora do header) */
+.payment-notice{
+  text-align:center;
+  color:var(--gold-ink);
+  font-weight:600;
+  font-size:.98rem;
+  line-height:1.45;
+  letter-spacing:.02em;
+  margin:0 0 22px;
+  padding:10px 14px;
+  background:rgba(166,124,55,.08);
+  border:1px solid rgba(166,124,55,.28);
+  border-radius:12px;
+}
+@media(min-width:720px){
+  .payment-notice{
+    text-align:right;
+    font-size:1.02rem;
+    padding:8px 14px;
+  }
+}
+
 .grid{display:grid;gap:22px;grid-template-columns:1fr}
 @media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr);gap:28px}.catalog{padding-top:104px}}
 @media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -165,6 +187,7 @@ button,a{font:inherit;color:inherit}
     <span class="rule"></span>
     <p style="margin-top:1.2rem">Fragrâncias importadas originais. Toque em consultar para falar direto com o Jonas.</p>
   </div>
+  <p class="payment-notice">Parcelamos em 6x no cartão de crédito • 8% de desconto à vista</p>
   <div class="grid" id="grid"></div>
 </section>
 </main>
@@ -227,6 +250,8 @@ const PRODUCTS = [
     name:"Lattafa Yara",
     vol:"100 ml",
     img:"assets/yara.jpg",
+    oldPrice:"R$ 259,90",
+    price:"R$ 239,90",
     desc:"Fragrância feminina romântica e cremosa. Notas florais, frutas tropicais e baunilha suave que deixam um rastro envolvente, delicado e sofisticado."
   },
   {
@@ -265,11 +290,11 @@ const PRODUCTS = [
   },
   {
     name:"Rouge Royal",
-    vol:"50 ml",
+    vol:"100 ml",
     img:"assets/rougue-royal.jpeg",
     full:"Princesse Marina de Bourbon Rouge Royal",
-    oldPrice:"R$ 319,90",
-    price:"R$ 289,90",
+    oldPrice:"R$ 359,90",
+    price:"R$ 319,90",
     desc:"Fragrância feminina frutada e envolvente, com toque vibrante de frutas vermelhas e fundo macio e elegante, ideal para quem gosta de um rastro marcante."
   },
   {
