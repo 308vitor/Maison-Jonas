@@ -103,6 +103,16 @@ button,a{font:inherit;color:inherit}
   .payment-notice{text-align:left;font-size:1.02rem;padding:8px 16px}
 }
 
+
+/* ============ FILTROS ============ */
+.filters{display:flex;gap:8px;overflow-x:auto;justify-content:center;flex-wrap:wrap;margin:0 0 22px;padding:2px}
+.chip{border:1px solid rgba(166,124,55,.32);background:#fff;color:var(--muted);font-size:.84rem;font-weight:600;letter-spacing:.05em;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .2s var(--ease)}
+.chip:hover{color:var(--gold-ink);border-color:var(--gold)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:linear-gradient(145deg,rgba(243,221,168,.9),rgba(196,148,58,.62));color:#4A3206;border-color:rgba(166,124,55,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.count{text-align:center;color:var(--muted);font-size:.85rem;margin:-8px 0 18px}
+.card[hidden]{display:none}
+
 .grid{display:grid;gap:22px;grid-template-columns:1fr}
 @media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr);gap:28px}.catalog{padding-top:104px}}
 @media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -235,6 +245,13 @@ button,a{font:inherit;color:inherit}
     </nav>
   </div>
   <p class="payment-notice">Parcelamos em 6x no cartão de crédito • 8% de desconto à vista</p>
+  <div class="filters" id="filters" role="group" aria-label="Filtrar fragrâncias">
+    <button type="button" class="chip" data-f="all" aria-pressed="true">Todos</button>
+    <button type="button" class="chip" data-f="masc" aria-pressed="false">Masculinos</button>
+    <button type="button" class="chip" data-f="fem" aria-pressed="false">Femininos</button>
+    <button type="button" class="chip" data-f="splash" aria-pressed="false">Body splash</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
 </section>
 </main>
@@ -252,10 +269,11 @@ button,a{font:inherit;color:inherit}
 <script>
 const WHATSAPP_NUMBER = "5516997056446";
 
-// >>> PERFUMES E BODY SPLASHES. Troque os caminhos em "img" quando baixar as fotos melhores <<<
+// >>> PERFUMES E BODY SPLASHES. "cat": masc | fem | splash (separados por espaço) alimenta os filtros <<<
 const PRODUCTS = [
   {
     name:"Lattafa Asad",
+    cat:"masc",
     vol:"100 ml",
     img:"assets/asad.jpg",
     oldPrice:"R$ 279,90",
@@ -264,6 +282,7 @@ const PRODUCTS = [
   },
   {
     name:"Lattafa Asad Bourbon",
+    cat:"masc",
     vol:"100 ml",
     img:"assets/asad-bourbon.jpg",
     oldPrice:"R$ 349,90",
@@ -272,6 +291,7 @@ const PRODUCTS = [
   },
   {
     name:"Calvin Klein CK Be",
+    cat:"masc fem",
     vol:"100 ml",
     img:"assets/ck-be.jpg",
     oldPrice:"R$ 259,90",
@@ -295,6 +315,7 @@ const PRODUCTS = [
   },
   {
     name:"Club de Nuit Intense Man",
+    cat:"masc",
     vol:"105 ml",
     img:"assets/club-de-nuit.jpg",
     full:"Armaf Club de Nuit Intense Man",
@@ -304,6 +325,7 @@ const PRODUCTS = [
   },
   {
     name:"Lattafa Yara",
+    cat:"fem",
     vol:"100 ml",
     img:"assets/yara.jpg",
     oldPrice:"R$ 259,90",
@@ -312,6 +334,7 @@ const PRODUCTS = [
   },
   {
     name:"Lattafa Yara Candy",
+    cat:"fem",
     vol:"100 ml",
     img:"assets/yara-candy.jpg",
     oldPrice:"R$ 259,90",
@@ -320,6 +343,7 @@ const PRODUCTS = [
   },
   {
     name:"Britney Spears Fantasy",
+    cat:"fem",
     vol:"100 ml",
     img:"assets/fantasy.jpg",
     oldPrice:"R$ 269,90",
@@ -328,6 +352,7 @@ const PRODUCTS = [
   },
   {
     name:"Club de Nuit Iconic",
+    cat:"masc",
     vol:"100 ml",
     img:"assets/club-de-nuit-iconic.jpeg",
     full:"Armaf Club de Nuit Iconic",
@@ -337,6 +362,7 @@ const PRODUCTS = [
   },
   {
     name:"Liquid Brun",
+    cat:"masc fem",
     vol:"100 ml",
     img:"assets/liquid-brun.jpeg",
     full:"French Avenue Liquid Brun",
@@ -346,6 +372,7 @@ const PRODUCTS = [
   },
   {
     name:"Rouge Royal",
+    cat:"fem",
     vol:"100 ml",
     img:"assets/rougue-royal.jpeg",
     full:"Princesse Marina de Bourbon Rouge Royal",
@@ -355,6 +382,7 @@ const PRODUCTS = [
   },
   {
     name:"Invictus",
+    cat:"masc",
     vol:"100 ml",
     img:"assets/invictus.jpeg",
     full:"Paco Rabanne Invictus",
@@ -364,12 +392,14 @@ const PRODUCTS = [
   },
   {
     name:"Lattafa Yara Elixir",
+    cat:"fem",
     vol:"100 ml",
     img:"assets/yara-elixir.jpeg",
     desc:"Eau de Parfum feminino envolvente e sofisticado, com presença marcante para quem gosta de fragrâncias doces e cremosas."
   },
   {
     name:"Victoria's Secret Aqua Kiss",
+    cat:"splash",
     vol:"250 ml",
     img:"assets/vs-aqua-kiss.jpeg",
     full:"Victoria's Secret Aqua Kiss Fragrance Mist",
@@ -377,6 +407,7 @@ const PRODUCTS = [
   },
   {
     name:"Victoria's Secret Love Spell",
+    cat:"splash",
     vol:"250 ml",
     img:"assets/vs-love-spell.jpeg",
     full:"Victoria's Secret Love Spell Fragrance Mist",
@@ -384,6 +415,7 @@ const PRODUCTS = [
   },
   {
     name:"Victoria's Secret Velvet Petals Shimmer",
+    cat:"splash",
     vol:"250 ml",
     img:"assets/vs-velvet-petals-shimmer.jpeg",
     full:"Victoria's Secret Velvet Petals Shimmer Fragrance Mist",
@@ -391,6 +423,7 @@ const PRODUCTS = [
   },
   {
     name:"Victoria's Secret Bare Vanilla Shimmer",
+    cat:"splash",
     vol:"250 ml",
     img:"assets/vs-bare-vanilla-shimmer.jpeg",
     full:"Victoria's Secret Bare Vanilla Shimmer Fragrance Mist",
@@ -398,6 +431,7 @@ const PRODUCTS = [
   },
   {
     name:"Victoria's Secret Amber Romance",
+    cat:"splash",
     vol:"250 ml",
     img:"assets/vs-amber-romance.jpeg",
     full:"Victoria's Secret Amber Romance Fragrance Mist",
@@ -405,13 +439,15 @@ const PRODUCTS = [
   },
   {
     name:"Laloa Blue",
+    cat:"masc fem",
     vol:"100 ml",
     img:"assets/laloa-blue.jpeg",
     full:"Via Paris Laloa Blue Eau de Toilette",
-    desc:"Eau de Toilette masculino de estilo fresco e versátil para o uso diário."
+    desc:"Eau de Toilette de perfil fresco e versátil, com frasco marcante em azul, para o uso diário."
   },
   {
     name:"Salvo",
+    cat:"masc",
     vol:"100 ml",
     img:"assets/salvo.jpeg",
     full:"Salvo Eau de Parfum",
@@ -419,6 +455,7 @@ const PRODUCTS = [
   },
   {
     name:"Scuderia Ferrari Black",
+    cat:"masc",
     vol:"125 ml",
     img:"assets/ferrari-black.jpeg",
     full:"Scuderia Ferrari Black Eau de Toilette",
@@ -458,7 +495,7 @@ const grid = $('#grid');
 grid.innerHTML = PRODUCTS.map((p,i) => {
   const initial = Array.isArray(p.variants) && p.variants.length ? p.variants[0] : p;
   return `
-  <article class="card reveal" data-idx="${i}" style="--d:${(i%3)*.09}s">
+  <article class="card reveal" data-idx="${i}" data-cats="${p.cat||''}" style="--d:${(i%3)*.09}s">
     <div class="card__media">
       ${renderMediaMeasure(p, i)}
       <img src="${p.img}" alt="${p.full || p.name} ${initial.vol}" width="900" height="900" loading="${i<2?'eager':'lazy'}" decoding="async">
@@ -471,6 +508,22 @@ grid.innerHTML = PRODUCTS.map((p,i) => {
     </div>
   </article>`;
 }).join('');
+
+const countEl = $('#count');
+const applyFilter = f => {
+  let n = 0;
+  document.querySelectorAll('.card').forEach(c => {
+    const show = f === 'all' || c.dataset.cats.split(' ').includes(f);
+    c.hidden = !show; if (show) { n++; c.classList.add('is-visible'); }
+  });
+  countEl.textContent = n === 1 ? '1 produto' : n + ' produtos';
+};
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  applyFilter(b.dataset.f);
+});
+applyFilter('all');
 
 grid.addEventListener('click', e => {
   const btn = e.target.closest('.vol-switch__btn');
