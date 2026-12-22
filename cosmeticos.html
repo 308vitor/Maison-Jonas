@@ -114,7 +114,7 @@ button,a{font:inherit;color:inherit}
   <div class="catalog__head">
     <h1>Cosméticos &amp; Cuidados</h1>
     <span class="rule"></span>
-    <p style="margin-top:1.2rem">Cremes corporais e itens de cuidado com a pele. Toque em consultar para falar direto com o Jonas.</p>
+    <p style="margin-top:1.2rem">Cremes corporais e itens de cuidado com a pele e os cabelos. Toque em consultar para falar direto com o Jonas.</p>
   </div>
   <p class="payment-notice">Parcelamos em 6x no cartão de crédito • 8% de desconto à vista</p>
   <div class="grid" id="grid"></div>
@@ -156,6 +156,18 @@ const COSMETICS = [
     vol:"15 ml • 1 un.",
     img:"assets/cosmetico-celimax-retinal-shot.jpeg",
     desc:"Booster de cuidado facial com Retinal 0.1%, Panthenol 1% e Matrixyl 3000 3% (unidade de 15 ml)."
+  },
+  {
+    name:"Medicube Zero Pore Pad",
+    vol:"155 g • 70 discos",
+    img:"assets/cosmetico-medicube-zero-pore-pad.jpeg",
+    desc:"Discos esfoliantes faciais que ajudam a remover células mortas, controlar a oleosidade e desobstruir os poros. Auxiliam na redução da aparência dos poros dilatados, deixando a pele mais lisa, uniforme e com textura renovada. Ideais para complementar a rotina de skincare."
+  },
+  {
+    name:"Fino Premium Touch Hair Mask",
+    vol:"1 un.",
+    img:"assets/cosmetico-fino-hair-mask.jpeg",
+    desc:"Máscara de tratamento intensivo que proporciona hidratação profunda, nutrição e reparação dos fios. Ajuda a reduzir o frizz, melhorar a maciez e devolver o brilho, deixando os cabelos mais sedosos, alinhados e com aparência saudável."
   }
 ];
 
@@ -186,4 +198,4 @@ const io = new IntersectionObserver((es, obs) => es.forEach(e => {
 document.querySelectorAll('.card').forEach(c => io.observe(c));
 </script>
 </body>
-</html>
+</html>
