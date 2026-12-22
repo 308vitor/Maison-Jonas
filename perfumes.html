@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perfumaria | Maison Jonas</title>
+<meta name="description" content="Perfumes importados e body splashes originais da Maison Jonas. Consulte pelo WhatsApp.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Maison Jonas">
+<meta property="og:url" content="https://maisonjonas.vercel.app/perfumes.html">
+<meta property="og:title" content="Perfumaria | Maison Jonas">
+<meta property="og:description" content="Perfumes importados e body splashes originais da Maison Jonas. Consulte pelo WhatsApp.">
+<meta property="og:image" content="https://maisonjonas.vercel.app/assets/logo-share.jpeg">
+<meta property="og:image:alt" content="Logo Maison Jonas">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/jpeg" href="assets/logo-share.jpeg">
+<link rel="preload" href="assets/fonts/wordmark.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(sessionStorage.mj)document.documentElement.classList.add('seen');sessionStorage.mj=1}catch(e){}</script>
+<link rel="stylesheet" href="styles.css">
+<script src="products.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body data-dept="perfumaria">
+<header class="nav">
+  <div class="wrap">
+    <div class="nav__row">
+      <a class="brand" href="index.html">MAISON JONAS</a>
+      <a class="nav__wa" href="https://wa.me/5516997056446" data-wa="Olá, Jonas! Vi o catálogo da Maison Jonas e gostaria de mais informações." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <nav class="nav__tabs" aria-label="Departamentos"><a href="perfumes.html" aria-current="page">Perfumaria<i></i></a><a href="cosmeticos.html">Cosméticos</a><a href="casa.html">Casa</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <div class="head">
+    <h1>Perfumaria</h1>
+    <p>Perfumes importados e body splashes originais.</p>
+    <p class="pay">Parcelamos em 6x no cartão de crédito. 8% de desconto à vista.</p>
+  </div>
+  <input class="search" id="search" type="search" placeholder="Buscar por nome" aria-label="Buscar por nome" autocomplete="off" enterkeyhint="search">
+  <div class="segmented" id="filters" role="group" aria-label="Filtrar"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="masc" aria-pressed="false">Masculino</button><button type="button" data-f="fem" aria-pressed="false">Feminino</button><button type="button" data-f="splash" aria-pressed="false">Body splash</button></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <p>Nenhum produto com esse nome aqui. O Jonas pode confirmar se tem.</p>
+    <a class="btn" data-wa="Olá, Jonas! Não encontrei um produto no catálogo e queria saber se você tem." href="https://wa.me/5516997056446" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+  </div>
+  <noscript><div class="empty"><p>Para ver o catálogo, ative o JavaScript ou fale com o Jonas.</p><a class="btn" href="https://wa.me/5516997056446">Abrir WhatsApp</a></div></noscript>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <strong>MAISON JONAS</strong>
+    <p>Fragrância que permanece. Atendimento por Jonas no WhatsApp.</p>
+    <p>© <span id="year">2026</span> Maison Jonas. Todos os direitos reservados.</p>
+  </div>
+</footer>
+</body>
+</html>
