@@ -14,7 +14,7 @@
   const wa = text => `https://wa.me/${window.WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
   const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const thumb = (img, size) => img.replace(/^assets\/(.+)\.[a-z]+$/i, `assets/thumbs/$1-${size}.webp`);
+  const thumb = (img, size) => img.replace(/^assets\/(.+)\.[a-z]+$/i, `assets/min/$1-${size}.webp`);
   const kind = p => p.tipo || GROUP[p.cat[0]];
   const meta = p => [kind(p), p.variants && !p.vol ? p.variants.map(v => v.label).join(' ou ') : p.vol]
     .filter(Boolean).join(', ').replace(/(\d) (ml|g|discos)\b/g, '$1\u00a0$2');
@@ -244,7 +244,7 @@
   const pages = new Map(), scrolls = new Map();
   pages.set(here, { main: $('main'), title: document.title, dept: document.body.dataset.dept || '' });
   mount($('main'), document.body.dataset.dept);
-  $$('.nav [data-wa]').forEach(a => { a.href = wa(a.dataset.wa); });
+  $$('.fab').forEach(a => { a.href = wa(a.dataset.wa); });
   $('#year').textContent = new Date().getFullYear();
 
   // fecha já; a volta no histórico acontece por trás

@@ -15,9 +15,12 @@ Cada produto tem link próprio, por exemplo `perfumes.html#yara`.
 
 ## Adicionar ou mudar um produto
 
-1. Coloque a foto (fundo branco) em `assets/`.
+1. Coloque a foto (de preferência com fundo branco) em `assets/`.
 2. Adicione o item em `products.js`. As instruções estão no topo do arquivo.
-3. Rode `pip install pillow && python3 tools/thumbs.py` para gerar a versão leve da foto.
+3. Tire o fundo: `pip install "rembg[cpu]" && python3 tools/cutout.py`. Confira o resultado em `assets/cut/`, porque o modelo às vezes apaga parte de uma caixa (o arquivo explica como corrigir).
+4. Rode `pip install pillow && python3 tools/thumbs.py` para gerar as versões leves em `assets/min/`.
+
+As imagens ficam guardadas no navegador por um dia. Ao trocar a foto de um produto, use um nome de arquivo novo.
 
 Nos perfumes, `cat` diz o grupo: `masc` ou `fem`. Cada perfume fica em um grupo só. Body splash usa `splash`.
 
@@ -37,6 +40,6 @@ Os frascos da vitrine da página inicial são recortes gerados por `tools/thumbs
 
 ## Visual e desempenho
 
-- Inspirado nas páginas da Apple: fonte do sistema, muito espaço, fundo claro. A serifa (Cormorant Garamond, licença OFL) fica só na marca.
-- Fotos em WebP de 360 e 720 px, carregadas conforme a rolagem. Nenhum recurso externo.
+- Inspirado nas páginas da Apple: fonte do sistema, muito espaço. Claro por padrão e escuro quando o aparelho está no modo escuro (o tema escuro é do próprio site, para o navegador não inventar cores). A serifa (Cormorant Garamond, licença OFL) fica só na marca.
+- Fotos sem fundo, em WebP de 360 e 720 px, carregadas conforme a rolagem. Nenhum recurso externo.
 - Em aparelhos com até 4 GB de RAM o cabeçalho não usa desfoque.
